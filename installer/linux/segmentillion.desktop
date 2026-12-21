@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Segmentillion
+Comment=Word processor
+Exec=/opt/segmentillion/Segmentillion %F
+Icon=segmentillion
+Terminal=false
+Categories=Office;WordProcessor;
+MimeType=application/x-segmentillion-document;
+StartupWMClass=Segmentillion
+
+[Desktop Action NewDocument]
+Name=New Document
+Exec=/opt/segmentillion/Segmentillion

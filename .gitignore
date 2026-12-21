@@ -1,0 +1,62 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging and build output
+build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+*.manifest
+*.spec
+!Segmentillion.spec
+!SegmentillionPortable.spec
+.installed.cfg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Caches and test output
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+nosetests.xml
+coverage.xml
+*.cover
+*.mo
+*.pot
+
+# Local runtime data and secrets
+*.segdoc
+*.segdoc64
+*.gguf
+*.log
+.env
+
+# Local scratch and historical backups (not published)
+/backup/
+/archive/
+/bench/baselines/
+/bench/corpora/
+/bench/compression_corpus*/
+*.zip
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

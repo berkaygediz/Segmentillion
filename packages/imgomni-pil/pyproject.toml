@@ -1,0 +1,48 @@
+[project]
+name = "imgomni-pil"
+dynamic = ["version"]
+description = "Qt-based inline image processor for text editors: resize, rotate, filters and Base64 embedding, powered by PIL."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Berkay Gediz" }]
+keywords = ["image", "qt", "pyside6", "pillow", "editor"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+    "pillow>=12.2.0",
+    "pyside6>=6.11.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/berkaygediz/ImgOmni-PIL"
+Repository = "https://github.com/berkaygediz/ImgOmni-PIL"
+Issues = "https://github.com/berkaygediz/ImgOmni-PIL/issues"
+Changelog = "https://github.com/berkaygediz/ImgOmni-PIL/releases"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imgomni"]
+
+[tool.hatch.version]
+path = "src/imgomni/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+    "/README.md",
+    "/LICENSE",
+    "/SECURITY.md",
+    "/pyproject.toml",
+]

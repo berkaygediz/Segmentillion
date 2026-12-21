@@ -1,0 +1,22 @@
+PySide6
+mammoth
+chardet
+psutil
+pycld2
+extract_msg
+compressed-rtf
+rtfparse
+pillow
+requests
+keyring
+zstandard
+
+# Segmentillion libraries (four from PyPI, imgomni-pil bundled locally)
+dynaodt>=1.0.0
+dynartf>=1.0.0
+paginated-document-view>=1.0.0
+paginated-segment-view>=1.0.0
+-e ./packages/imgomni-pil
+
+# Optional offline AI runtime (see docs/llama-cpp-python-*.md)
+# llama-cpp-python>=0.3.35
