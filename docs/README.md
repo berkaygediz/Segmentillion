@@ -10,7 +10,7 @@ and its bundled library.
 | [Architecture](ARCHITECTURE.md) | Application structure, module responsibilities, data flows, and testing strategy |
 | [Document format](FORMAT.md) | Native `.segdoc4` files and the SEGDOC4 segmented container |
 | [Branding](BRANDING.md) | Visual identity, palette, asset inventory, and regeneration workflow |
-| [Releasing](RELEASING.md) | Package build order, uv commands, trusted publishing, and version updates |
+| [Releasing](RELEASING.md) | Package build order, uv commands, PyPI publishing, and version updates |
 | [llama-cpp-python on Windows](llama-cpp-python-windows-installation.md) | Optional local AI runtime source build with CPU/OpenBLAS, CUDA, or Vulkan |
 | [llama-cpp-python on Linux](llama-cpp-python-linux-installation.md) | Optional local AI runtime source build with CPU/OpenBLAS, CUDA, or Vulkan |
 

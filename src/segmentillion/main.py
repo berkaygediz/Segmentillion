@@ -95,12 +95,19 @@ from segmentillion.modules.paginatedtextbrowser import (
 )
 from segmentillion.themes import get_theme, normalize_theme_code, theme_codes
 
-try:
-    from ctypes import windll
-
-    windll.shell32.SetCurrentProcessExplicitAppUserModelID("Segmentillion.Desktop.1")
-except ImportError:
-    pass
+windll = None
+if sys.platform == "win32":
+    try:
+        from ctypes import windll
+    except ImportError:
+        pass
+    else:
+        try:
+            windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+                "Segmentillion.Desktop.1"
+            )
+        except (AttributeError, OSError):
+            pass
 
 
 def readSetting(key, default, cast=None):
@@ -325,18 +332,19 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             settings.setValue("appLanguage", "1033")
         if stored_language not in languages:
             detected = None
-            try:
-                lcid = int(windll.kernel32.GetUserDefaultUILanguage())
-                if str(lcid) in languages:
-                    detected = str(lcid)
-                else:
-                    primary = lcid & 0x3FF  # drop SUBLANG - fall to primary language
-                    for key in languages:
-                        if int(key) & 0x3FF == primary:
-                            detected = key
-                            break
-            except KeyError:
-                pass
+            if windll is not None:
+                try:
+                    lcid = int(windll.kernel32.GetUserDefaultUILanguage())
+                    if str(lcid) in languages:
+                        detected = str(lcid)
+                    else:
+                        primary = lcid & 0x3FF  # drop SUBLANG - fall to primary language
+                        for key in languages:
+                            if int(key) & 0x3FF == primary:
+                                detected = key
+                                break
+                except (AttributeError, OSError, ValueError):
+                    pass
             settings.setValue("appLanguage", detected or "1033")
         if settings.value("adaptiveResponse") is None:
             settings.setValue("adaptiveResponse", 1)

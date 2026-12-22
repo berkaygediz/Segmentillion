@@ -88,10 +88,12 @@ and `SECURITY.md`.
 ## Publishing libraries to PyPI
 
 Each standalone library repository includes a `release.yml` workflow that
-tests the package, builds the wheel and source distribution with `uv build`,
-publishes to PyPI, and attaches the distributions to a GitHub release. The
-repository can also be published manually from a clean checkout. Never store a
-PyPI token in the repository; keep it only in the current shell environment.
+tests the package on Ubuntu and Windows, runs Ruff, runs the tests and example,
+builds the wheel and source distribution with `uv build`, and attaches the
+distributions to a GitHub release. The workflow does not upload to PyPI.
+
+Publish to PyPI manually from a clean checkout. Never store a PyPI token in the
+repository; keep it only in the current shell environment.
 
 Manual publish from the library repository:
 
