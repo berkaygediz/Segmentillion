@@ -230,6 +230,7 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Segmentillion $GITHUB_REF_NAME" --notes "Windows and Linux packages for x64 and arm64."
           gh release upload "$GITHUB_REF_NAME" artifacts/* --clobber
