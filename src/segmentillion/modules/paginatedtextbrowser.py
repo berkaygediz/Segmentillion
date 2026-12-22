@@ -244,8 +244,8 @@ class PaginatedTextBrowser(QTextBrowser):
 
     def _region_rescan_possible(self):
         """Fast path: rescan only from the page containing the earliest
-edit. Returns (page_index, start_block_index, page_start_y) or
-None for a full scan."""
+        edit. Returns (page_index, start_block_index, page_start_y) or
+        None for a full scan."""
         breaks = self._page_breaks
         tops = self._block_tops
         positions = self._block_positions
@@ -428,7 +428,7 @@ None for a full scan."""
     def _compute_page_breaks(self, deadline=None):
         """Compute table-aware page breaks and publish them atomically.
 
-Large scans run in ~10 ms idle slices; small documents finish synchronously."""
+        Large scans run in ~10 ms idle slices; small documents finish synchronously."""
         if self._scan_is_dangerous():
             return  # danger zone only: keep the last computed breaks
 
@@ -546,9 +546,7 @@ Large scans run in ~10 ms idle slices; small documents finish synchronously."""
                     if top > breaks[-1] + 0.01 and (bottom - top) <= content_h + 0.01:
                         breaks.append(top)
                     else:
-                        self._split_long_block(
-                            block, top, bottom, breaks, content_h
-                        )
+                        self._split_long_block(block, top, bottom, breaks, content_h)
                     if heal_info is not None:
                         patch = self._heal_patch_info(heal_info, block, top)
                         if patch is not None:

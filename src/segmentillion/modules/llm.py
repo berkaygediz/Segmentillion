@@ -1016,9 +1016,7 @@ class LLMDocimoMixin:
     def LLMmessage(self, text, is_user=True, return_widget=False):
         if is_user:
             message_widget = UserMessageWidget(text)
-            message_widget.applyTheme(
-                getattr(self, "_theme", None) or active_theme()
-            )
+            message_widget.applyTheme(getattr(self, "_theme", None) or active_theme())
             self.messages_layout.insertWidget(
                 self.messages_layout.count() - 1, message_widget
             )
@@ -1128,9 +1126,9 @@ class LLMDocimoMixin:
     def _parkThread(self):
         """Holds the outgoing thread until it finishes (GC-safe).
 
-    A QThread left unreferenced is destroyed while running (destroy crash).
-        Bayat thread'in geciken sinyalleri LLMfinishGeneration'daki sender
-    check silently swallows it.
+        A QThread left unreferenced is destroyed while running (destroy crash).
+            Bayat thread'in geciken sinyalleri LLMfinishGeneration'daki sender
+        check silently swallows it.
         """
         old = getattr(self, "llm_thread", None)
         if old is not None and old.isRunning():
@@ -1196,9 +1194,7 @@ class LLMDocimoMixin:
         if hasattr(self, "current_ai_widget") and self.isWidgetAlive(
             self.current_ai_widget
         ):
-            self.current_ai_widget.setTokenMetadata(
-                self._usage_token_count, elapsed
-            )
+            self.current_ai_widget.setTokenMetadata(self._usage_token_count, elapsed)
 
     # @profile
     def LLMappendToken(self, token_text):
@@ -1512,9 +1508,7 @@ class LLMDocimoMixin:
         collapsed = getattr(self, "_panel_collapsed", False)
         self.panel_layout.setContentsMargins(14, 12, 14, 0 if collapsed else 12)
         target_height = (
-            self.panelCollapsedHeight()
-            if collapsed
-            else self.panelExpandedHeight()
+            self.panelCollapsedHeight() if collapsed else self.panelExpandedHeight()
         )
         self.ai_widget.setMinimumHeight(target_height)
         self.ai_widget.setMaximumHeight(target_height)

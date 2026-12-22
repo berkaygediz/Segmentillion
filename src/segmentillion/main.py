@@ -98,9 +98,7 @@ from segmentillion.themes import get_theme, normalize_theme_code, theme_codes
 try:
     from ctypes import windll
 
-    windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-        "Segmentillion.Desktop.1"
-    )
+    windll.shell32.SetCurrentProcessExplicitAppUserModelID("Segmentillion.Desktop.1")
 except ImportError:
     pass
 
@@ -132,7 +130,6 @@ def tr(lang, key):
 def trk(key):
     """Reads translation in current language - parameterless shortcut (dialogs)."""
     return tr(settings.value("appLanguage", "1033"), key)
-
 
 
 def application_display_name() -> str:
@@ -491,9 +488,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         self.DocumentArea.setDisabled(False)
         self.updateTitle()
         endtime = datetime.datetime.now().astimezone()
-        self.showToast(
-            str((endtime - starttime).total_seconds()) + " ms", 2500
-        )
+        self.showToast(str((endtime - starttime).total_seconds()) + " ms", 2500)
 
     def eventFilter(self, obj, event):
         if (
@@ -689,9 +684,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
                 self.context_menu.addAction(translations[lang]["image"], self.addImage)
                 self.context_menu.addAction(tr(lang, "paste"), self._editor.paste)
 
-            self.context_menu.addAction(
-                tr(lang, "select_all"), self._editor.selectAll
-            )
+            self.context_menu.addAction(tr(lang, "select_all"), self._editor.selectAll)
         else:
             if not is_readonly:
                 format_action = QAction(tr(lang, "format"), self)
@@ -724,9 +717,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
                     lambda: self._editor.textCursor().removeSelectedText(),
                 )
 
-            self.context_menu.addAction(
-                tr(lang, "select_all"), self._editor.selectAll
-            )
+            self.context_menu.addAction(tr(lang, "select_all"), self._editor.selectAll)
             self.context_menu.addSeparator()
 
             search_menu, translate_menu = self.contextMenuOnlineServices(selected_text)
@@ -883,9 +874,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
 
         if self._segmented_active:
             file = self.file_name if self.file_name else translations[lang]["new"]
-            self.setWindowTitle(
-                f"{file} · segmented - {application_display_name()}"
-            )
+            self.setWindowTitle(f"{file} · segmented - {application_display_name()}")
             return
 
         file = self.file_name if self.file_name else translations[lang]["new"]
@@ -941,9 +930,17 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             label.setToolTip("")
             label.hide()
             return
-        parts = [part for part in [self._page_text] + list(getattr(self, "_stats_visible", [])) if part]
+        parts = [
+            part
+            for part in [self._page_text] + list(getattr(self, "_stats_visible", []))
+            if part
+        ]
         full_text = "  ·  ".join(parts)
-        available = max(200, self.status_bar.width() - 24) if self.status_bar.width() > 1 else 2000
+        available = (
+            max(200, self.status_bar.width() - 24)
+            if self.status_bar.width() > 1
+            else 2000
+        )
         metrics = label.fontMetrics()
         if metrics.horizontalAdvance(full_text) <= available:
             label.setText(full_text)
@@ -966,9 +963,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             label.setText(chosen)
         rows = self._analysis_rows + self._stat_rows
         label.setToolTip(
-            "\n".join(
-                f"{name}: {amount}" if amount else name for name, amount in rows
-            )
+            "\n".join(f"{name}: {amount}" if amount else name for name, amount in rows)
         )
         label.show()
 
@@ -1024,9 +1019,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
                 if entry is not None:
                     acc["paragraphs"] += max(1, int(entry.get("blocks", 1)))
                 else:
-                    acc["paragraphs"] += self._document_paragraph_count(
-                        seg.document()
-                    )
+                    acc["paragraphs"] += self._document_paragraph_count(seg.document())
             self._stats_state = {
                 "kind": "segmented",
                 "store": store,
@@ -1137,7 +1130,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             text = state["text"]
             while state["offset"] < len(text):
                 end = min(len(text), state["offset"] + 120_000)
-                self._accumulate_text_piece(acc, text[state["offset"]:end])
+                self._accumulate_text_piece(acc, text[state["offset"] : end])
                 state["offset"] = end
                 if time.perf_counter() >= deadline:
                     return
@@ -1178,9 +1171,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             seg_text = state["segment_text"]
             while state["text_offset"] < len(seg_text):
                 end = min(len(seg_text), state["text_offset"] + 120_000)
-                self._accumulate_text_piece(
-                    acc, seg_text[state["text_offset"]:end]
-                )
+                self._accumulate_text_piece(acc, seg_text[state["text_offset"] : end])
                 state["text_offset"] = end
                 if time.perf_counter() >= deadline:
                     return
@@ -1225,23 +1216,17 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         ):
             row_text = translations[lang][key].format(value)
             label, separator, amount = row_text.partition(":")
-            analysis_rows.append(
-                (label.strip(), amount.strip() if separator else "")
-            )
+            analysis_rows.append((label.strip(), amount.strip() if separator else ""))
 
         paragraphs_label = translations[lang].get("paragraphs_label", "Paragraphs")
         reading_template = translations[lang].get("reading_time_read", "{0} min read")
         reading_minutes = max(1, round(word_count / 200)) if word_count else 0
 
-        words_text = translations[lang]["statistic_message_2"].format(
-            f"{word_count:,}"
-        )
+        words_text = translations[lang]["statistic_message_2"].format(f"{word_count:,}")
         chars_text = translations[lang]["statistic_message_3"].format(
             f"{character_count:,}"
         )
-        lines_text = translations[lang]["statistic_message_1"].format(
-            f"{line_count:,}"
-        )
+        lines_text = translations[lang]["statistic_message_1"].format(f"{line_count:,}")
 
         stat_rows = []
         for key, value in (
@@ -1422,10 +1407,14 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         desk = theme.desk
         handle = theme.scroll_handle
         self._scrollbar_css = (
-            "QScrollBar:vertical { border: none; background: TRACKC; width: 10px; margin: 0px; }"
-            "QScrollBar::handle:vertical { background: HANDLEC; min-height: 20px; border-radius: 5px; }"
-            "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }"
-        ).replace("TRACKC", theme.scroll_track).replace("HANDLEC", handle)
+            (
+                "QScrollBar:vertical { border: none; background: TRACKC; width: 10px; margin: 0px; }"
+                "QScrollBar::handle:vertical { background: HANDLEC; min-height: 20px; border-radius: 5px; }"
+                "QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }"
+            )
+            .replace("TRACKC", theme.scroll_track)
+            .replace("HANDLEC", handle)
+        )
         self.DocumentArea.setDeskColor(QColor(desk))
         self.graphicsView.setBackgroundBrush(QBrush(QColor(desk)))
         self.graphicsView.setStyleSheet(self._scrollbar_css)
@@ -1799,9 +1788,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         if self._segmented_active and self._segmented is not None:
             # PDV segments carry THEIR OWN PageOrientation enum
             orientation = (
-                SegPageOrientation.Landscape
-                if checked
-                else SegPageOrientation.Portrait
+                SegPageOrientation.Landscape if checked else SegPageOrientation.Portrait
             )
             for seg in self._segmented.store.segments:
                 seg.setOrientation(orientation)
@@ -1814,9 +1801,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             self.DocumentArea.setOrientation(orientation)
             self.update_scene_rect(self.DocumentArea.height())
         self.orientationaction.setText(
-            tr(lang, "portrait_mode")
-            if checked
-            else tr(lang, "landscape_mode")
+            tr(lang, "portrait_mode") if checked else tr(lang, "landscape_mode")
         )
 
     def updateFormattingButtons(self):
@@ -2688,7 +2673,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
                 old.editor.cursorPositionChanged.disconnect(
                     old._check_image_availability
                 )
-            except (RuntimeError, TypeError):
+            except RuntimeError, TypeError:
                 pass
         self.imgomni = ImgOmni(editor)
         self.imgomni.image_processed.connect(
@@ -2734,7 +2719,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
             if old is not None:
                 try:
                     old.contentsChanged.disconnect(self._seg_stats_dirty)
-                except (RuntimeError, TypeError):
+                except RuntimeError, TypeError:
                     pass
             self._seg_stats_doc = seg.document()
             self._seg_stats_doc.contentsChanged.connect(self._seg_stats_dirty)
@@ -2763,9 +2748,9 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         scene_y = win.mapToScene(0, int(viewport_center_y)).y()
         current_page = int(scene_y / step) + 1
         current_page = max(1, min(current_page, total_pages))
-        page_text = tr(
-            settings.value("appLanguage", "1033"), "page_indicator"
-        ).format(current_page, total_pages)
+        page_text = tr(settings.value("appLanguage", "1033"), "page_indicator").format(
+            current_page, total_pages
+        )
         self.page_html = page_text
         self._page_text = page_text
         if not self._page_update_timer.isActive():
@@ -2811,24 +2796,16 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         view.pageCountChanged.connect(self._seg_update_page_info)
         view.zoomChanged.connect(self._seg_scroll_changed)
         view.findProgress.connect(
-            lambda done, total: self.showToast(
-                f"find {done:,}/{total:,} ...", 2000
-            )
+            lambda done, total: self.showToast(f"find {done:,}/{total:,} ...", 2000)
         )
         view.findFinished.connect(
-            lambda found: self.showToast(
-                "Found" if found else "Not found", 4000
-            )
+            lambda found: self.showToast("Found" if found else "Not found", 4000)
         )
         view.replaceFinished.connect(
-            lambda count: self.showToast(
-                f"Replaced {count:,} occurrence(s)", 10000
-            )
+            lambda count: self.showToast(f"Replaced {count:,} occurrence(s)", 10000)
         )
         view.zoomChanged.connect(
-            lambda zoom: self.showToast(
-                f"Zoom {zoom * 100:.0f}%", 3000
-            )
+            lambda zoom: self.showToast(f"Zoom {zoom * 100:.0f}%", 3000)
         )
         view.zoomChanged.connect(self._seg_zoom_synced)
 
@@ -2885,7 +2862,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         if old is not None:
             try:
                 old.contentsChanged.disconnect(self._seg_stats_dirty)
-            except (RuntimeError, TypeError):
+            except RuntimeError, TypeError:
                 pass
         self._seg_stats_doc = None
         if getattr(self, "_seg_stats_timer", None) is not None:
@@ -2933,9 +2910,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
 
     def openSegdoc4File(self, path):
         try:
-            self.showToast(
-                f"Opening {os.path.basename(path)} (cold) ..."
-            )
+            self.showToast(f"Opening {os.path.basename(path)} (cold) ...")
             QApplication.processEvents()
             store = SegmentStore.load(path, early_cool=True)
             self._enter_segmented(SegmentedWindow(store, cold_window=True))
@@ -2963,9 +2938,7 @@ class WorkspaceWindow(QMainWindow, LLMDocimoMixin):
         size = self._segmented.store.save(self.file_name)
         self.is_saved = True
         self.updateTitle()
-        self.showToast(
-            f"Saved {size / (1024 * 1024):.1f} MB", 6000
-        )
+        self.showToast(f"Saved {size / (1024 * 1024):.1f} MB", 6000)
         return True
 
     def saveFile(self):

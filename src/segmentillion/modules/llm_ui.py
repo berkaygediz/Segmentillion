@@ -129,9 +129,7 @@ def make_svg_icon(name, color="#d9d9de", size=18):
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
         f'fill="none" stroke="{color}" stroke-width="1.8" '
-        'stroke-linecap="round" stroke-linejoin="round">'
-        + body
-        + "</svg>"
+        'stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>"
     )
     renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
     scale = 2
@@ -285,8 +283,6 @@ class DotSpinner(QWidget):
                 self._diameter,
             )
         painter.end()
-
-
 
 
 class InnerBrowser(QTextBrowser):
@@ -449,8 +445,7 @@ class UserMessageWidget(QWidget):
 
     def applyTheme(self, theme):
         self.inner_frame.setStyleSheet(
-            f"QFrame{{background:{theme.panel_bubble};"
-            "border:none;border-radius:16px;}"
+            f"QFrame{{background:{theme.panel_bubble};border:none;border-radius:16px;}}"
         )
         self.message_label.setStyleSheet(
             f"color:{theme.panel_text};font-size:14px;background:transparent;"
@@ -718,6 +713,7 @@ class AIMessageWidget(QWidget):
             self.is_adjusting = False
 
         # FIX: after generation ends, do a targeted resize to clear leftover gaps
+
     def forceExactResize(self):
         self.is_adjusting = False
         self.adjustResponseHeight()
@@ -744,8 +740,3 @@ class ChatInput(QPlainTextEdit):
             self.parent_window.LLMpredict()
             return
         super().keyPressEvent(event)
-
-
-
-
-

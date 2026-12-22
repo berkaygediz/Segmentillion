@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 KEYRING_SERVICE = "Segmentillion"
 KEYRING_USER = "openrouter"
 
+
 class OpenRouterThread(QThread):
     token_received = Signal(str)
     generation_finished = Signal()
@@ -313,9 +314,7 @@ class CustomProviderDialog(QDialog):
         base_url = self.base_url_input.text().strip()
         model = self.model_input.text().strip()
         if not base_url or not model:
-            QMessageBox.warning(
-                self, trl("error"), "Base URL and model are required."
-            )
+            QMessageBox.warning(self, trl("error"), "Base URL and model are required.")
             return
         settings.setValue("custom_provider_base_url", base_url)
         settings.setValue("custom_provider_model", model)
@@ -323,5 +322,3 @@ class CustomProviderDialog(QDialog):
             QMessageBox.warning(self, trl("error"), trl("keyring_error"))
             return
         self.accept()
-
-

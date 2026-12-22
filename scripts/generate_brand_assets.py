@@ -111,10 +111,17 @@ def _squircle(rect: QRectF, radius: float):
     path.cubicTo(x + width - r + r * k, y, x + width, y + r - r * k, x + width, y + r)
     path.lineTo(x + width, y + height - r)
     path.cubicTo(
-        x + width, y + height - r + r * k, x + width - r + r * k, y + height, x + width - r, y + height
+        x + width,
+        y + height - r + r * k,
+        x + width - r + r * k,
+        y + height,
+        x + width - r,
+        y + height,
     )
     path.lineTo(x + r, y + height)
-    path.cubicTo(x + r - r * k, y + height, x, y + height - r + r * k, x, y + height - r)
+    path.cubicTo(
+        x + r - r * k, y + height, x, y + height - r + r * k, x, y + height - r
+    )
     path.lineTo(x, y + r)
     path.cubicTo(x, y + r - r * k, x + r - r * k, y, x + r, y)
     path.closeSubpath()
@@ -129,7 +136,9 @@ def _to_pil(qimage: QImage) -> Image.Image:
     ).copy()
 
 
-def _render_icon(size: int, style: str = "tile", mono: str | None = None, mark_scale=1.0):
+def _render_icon(
+    size: int, style: str = "tile", mono: str | None = None, mark_scale=1.0
+):
     supersample = 4 if size < 512 else 2
     canvas = size * supersample
     image = QImage(canvas, canvas, QImage.Format.Format_ARGB32)
@@ -151,7 +160,10 @@ def _render_icon(size: int, style: str = "tile", mono: str | None = None, mark_s
         raise ValueError(f"unknown style: {style}")
     painter.end()
     rendered = image.scaled(
-        size, size, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation
+        size,
+        size,
+        Qt.AspectRatioMode.IgnoreAspectRatio,
+        Qt.TransformationMode.SmoothTransformation,
     )
     return _to_pil(rendered)
 
@@ -205,7 +217,9 @@ def _make_feature_graphic(out_dir: Path):
     tile = _render_icon(224, "tile")
     base.alpha_composite(tile, (70, 138))
     _draw_wordmark(base, 334, 250, 630, 96)
-    target = out_dir / "images" / "icons" / "play-store" / "play_store_feature_graphic.png"
+    target = (
+        out_dir / "images" / "icons" / "play-store" / "play_store_feature_graphic.png"
+    )
     target.parent.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(target, optimize=True)
 
@@ -215,7 +229,15 @@ def _make_tv_banner(out_dir: Path):
     tile = _render_icon(92, "tile")
     base.alpha_composite(tile, (18, 44))
     _draw_wordmark(base, 128, 90, 176, 38)
-    target = out_dir / "images" / "icons" / "androidtv" / "res" / "drawable-xhdpi" / "tv_banner.png"
+    target = (
+        out_dir
+        / "images"
+        / "icons"
+        / "androidtv"
+        / "res"
+        / "drawable-xhdpi"
+        / "tv_banner.png"
+    )
     target.parent.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(target, optimize=True)
 
@@ -255,14 +277,26 @@ def generate(out_dir: Path):
     _render_icon(256, "tile").save(
         out_dir / "segmentillion_icon.ico",
         format="ICO",
-        sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
+        sizes=[
+            (16, 16),
+            (24, 24),
+            (32, 32),
+            (48, 48),
+            (64, 64),
+            (128, 128),
+            (256, 256),
+        ],
     )
 
     web = out_dir / "images" / "icons" / "web"
     _save_png(_render_icon(192, "tile"), web / "icon-192.png")
     _save_png(tile_512, web / "icon-512.png")
-    _save_png(_render_icon(192, "fullbleed"), web / "icon-192-maskable.png", opaque=True)
-    _save_png(_render_icon(512, "fullbleed"), web / "icon-512-maskable.png", opaque=True)
+    _save_png(
+        _render_icon(192, "fullbleed"), web / "icon-192-maskable.png", opaque=True
+    )
+    _save_png(
+        _render_icon(512, "fullbleed"), web / "icon-512-maskable.png", opaque=True
+    )
     _save_png(_render_icon(180, "fullbleed"), web / "apple-touch-icon.png", opaque=True)
     _render_icon(48, "tile").save(
         web / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)]
@@ -272,7 +306,9 @@ def generate(out_dir: Path):
         folder = out_dir / "images" / "icons" / "android" / "res" / f"mipmap-{density}"
         _save_png(_render_icon(legacy_size, "tile"), folder / "segmentillion.png")
         _save_png(
-            _render_icon(layer_size, "background"), folder / "segmentillion_background.png", opaque=True
+            _render_icon(layer_size, "background"),
+            folder / "segmentillion_background.png",
+            opaque=True,
         )
         _save_png(
             _render_icon(layer_size, "mark", mark_scale=0.86),
@@ -299,7 +335,9 @@ def generate(out_dir: Path):
 
     for scale, width, height in (("1x", 400, 240), ("2x", 800, 480)):
         background, foreground = _tv_layers(width, height)
-        _save_png(background, icons_root / "tvos" / scale / "background.png", opaque=True)
+        _save_png(
+            background, icons_root / "tvos" / scale / "background.png", opaque=True
+        )
         _save_png(foreground, icons_root / "tvos" / scale / "foreground.png")
 
     _make_tvos_store_icon(out_dir)
@@ -314,7 +352,9 @@ def generate(out_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument(
+        "--output", type=Path, default=Path(__file__).resolve().parent.parent
+    )
     args = parser.parse_args()
     if QGuiApplication.instance() is None:
         QGuiApplication([])

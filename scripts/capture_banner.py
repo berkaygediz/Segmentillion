@@ -99,7 +99,9 @@ def capture(output: Path) -> None:
 
         block = window.DocumentArea.document().begin()
         while block.isValid():
-            if block.text().startswith("Large documents benefit from segmented storage."):
+            if block.text().startswith(
+                "Large documents benefit from segmented storage."
+            ):
                 cursor = QTextCursor(block)
                 block_format = block.blockFormat()
                 block_format.setPageBreakPolicy(
@@ -137,7 +139,9 @@ def capture(output: Path) -> None:
         app.processEvents()
         pages = window.DocumentArea.get_page_count()
         if pages != 2:
-            raise RuntimeError(f"expected a two-page banner document, got {pages} pages")
+            raise RuntimeError(
+                f"expected a two-page banner document, got {pages} pages"
+            )
         pixmap = window.grab()
         output.parent.mkdir(parents=True, exist_ok=True)
         if not pixmap.save(str(output)):

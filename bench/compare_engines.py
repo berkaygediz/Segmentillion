@@ -594,7 +594,10 @@ def run_size(app, size, det, tim, cache):
 
 def run_s_300k(app, tim):
     size = 300000
-    print(f"--- size {size} (segment view; the paginated view reaches the 2^23 wall) ---", flush=True)
+    print(
+        f"--- size {size} (segment view; the paginated view reaches the 2^23 wall) ---",
+        flush=True,
+    )
     blocks = make_blocks(size)
     exp_n = expected_needles(size)
     exp_repl = expected_plain(size).replace(NEEDLE, REPL)

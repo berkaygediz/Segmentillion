@@ -63,5 +63,3 @@ def parseThinkingTags(text):
         THINK_TAG_RE.sub("", response_text).strip(),
         is_streaming,
     )
-
-

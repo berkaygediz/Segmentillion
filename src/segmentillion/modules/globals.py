@@ -2481,4 +2481,3 @@ for _lang_code, (_paragraphs_label, _reading_template) in _EXTENDED_STAT_LABELS.
     if _lang_code in translations:
         translations[_lang_code].setdefault("paragraphs_label", _paragraphs_label)
         translations[_lang_code].setdefault("reading_time_read", _reading_template)
-
