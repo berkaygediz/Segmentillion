@@ -222,10 +222,12 @@ dispatch. It has four stages:
 
 1. **Test:** runs Ruff, project tests, and bundled `imgomni-pil` tests and
    example on Ubuntu and Windows.
-2. **Windows build:** builds x64 (`windows-latest`) and arm64
-   (`windows-11-arm`) packages with PyInstaller and Inno Setup on native
-   runners. Manual runs accept `tool` values `pyinstaller`, `nuitka`, or
-   `all`; tags use PyInstaller.
+2. **Windows build:** builds x64 (`windows-latest`) packages with PyInstaller
+   and Inno Setup on a native runner. Manual runs accept `tool` values
+   `pyinstaller`, `nuitka`, or `all`; tags use PyInstaller. Windows arm64
+   packages can still be built locally with `-Arch arm64` on a native arm64
+   Windows host; CI publishes Windows x64 because current Python 3.14 wheels
+   for all dependencies are not available for Windows arm64.
 3. **Linux build:** builds x64 (`ubuntu-latest`) and arm64
    (`ubuntu-24.04-arm`) portable tarballs and Debian packages on native
    runners.

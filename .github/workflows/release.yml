@@ -112,8 +112,6 @@ jobs:
         include:
           - arch: x64
             runner: windows-latest
-          - arch: arm64
-            runner: windows-11-arm
     runs-on: ${{ matrix.runner }}
     env:
       PYTHONUTF8: "1"
@@ -232,5 +230,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Segmentillion $GITHUB_REF_NAME" --notes "Windows and Linux packages for x64 and arm64."
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Segmentillion $GITHUB_REF_NAME" --notes "Windows x64 and Linux x64 and arm64 packages."
           gh release upload "$GITHUB_REF_NAME" artifacts/* --clobber

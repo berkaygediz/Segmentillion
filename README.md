@@ -255,8 +255,8 @@ inside the build script. Outputs:
 ### Tagged releases
 
 `.github/workflows/release.yml` runs on `v*` tags and on manual dispatch. It
-tests the project on Linux and Windows, builds Windows x64 and arm64 packages on native
-Windows runners, builds Linux x64 and arm64 packages on native Ubuntu runners,
+tests the project on Linux and Windows, builds Windows x64 packages on a native
+Windows runner, builds Linux x64 and arm64 packages on native Ubuntu runners,
 and attaches all portable archives, installers, Debian packages, and combined
 checksums to the GitHub release. Manual runs can select the Windows packaging
 tool with the `tool` input. Release order, metadata checks, PyPI publishing,

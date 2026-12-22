@@ -201,7 +201,7 @@ icon, keyring metadata, version resource, and optional `llama_cpp` data.
 installers, and checksums on native Windows hosts. `scripts/build_linux.sh`
 builds Linux portable archives and Debian packages on native Linux hosts using
 `installer/linux/segmentillion.desktop` and `installer/linux/segmentillion.xml`.
-`.github/workflows/release.yml` runs tests and builds Windows and Linux x64 and
-arm64 packages on version tags, then attaches all artifacts to the GitHub
+`.github/workflows/release.yml` runs tests and builds Windows x64 and Linux x64
+and arm64 packages on version tags, then attaches all artifacts to the GitHub
 release. Standalone package repositories include their own test and release
 workflows for wheel, source distribution, and PyPI publication.
